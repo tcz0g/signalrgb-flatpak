@@ -60,9 +60,20 @@ rm -rf ~/.var/app/dev.tcz0g.SignalRGB          # optional: app data/config
   packaging; use `launch-signalrgb.sh` in this repo as your launcher (it
   refuses to start a second copy) or just lean on the tray. Strays:
   `flatpak ps` / `flatpak kill dev.tcz0g.SignalRGB`.
-- **"Minimize to tray" setting is ignored** - the tray icon is created at
-  startup regardless (visible in the app's own logs). Upstream Linux-beta
-  behavior, not sandbox-related.
+- **"Minimize to tray" / "Start minimized" toggles do nothing and do not
+  persist** - never written to `SignalRgb.conf` on Linux (verified identically
+  on the native package and this flatpak, fresh configs), and the tray icon is
+  created at startup regardless. Upstream Linux-beta gap, not sandbox-related.
+- **"Start on system start" toggle is a no-op under Flatpak** - the app writes
+  its autostart entry into the sandboxed config, which no host session manager
+  reads. Autostart host-side instead: `flatpak run dev.tcz0g.SignalRGB`
+  (or `launch-signalrgb.sh`) via your compositor's/KDE's autostart.
+- **GPU-heavy sessions can crash the app** - when VRAM runs dry while gaming,
+  WebEngine's GPU compositor dies on a failed allocation
+  ("NativeSkiaOutputDevice: Leaking graphics resources" -> SIGSEGV in
+  VizCompositorThread). Opt-in mitigation if you hit it:
+  `flatpak override --user dev.tcz0g.SignalRGB --env=QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu`
+  (deliberately not the default - fine on GPUs with VRAM headroom).
 - **Tray requires a StatusNotifier host** (KDE/plasma, waybar, eww, Hyprland
   shells with a tray like Noctalia). Pure Sway with no tray widget cannot show
   it either way.
