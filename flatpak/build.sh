@@ -2,6 +2,10 @@
 set -euo pipefail
 APPID="dev.tcz0g.SignalRGB"
 
+# unwrap the vendor deb (name varies with version, sha256-pinned in the manifest)
+ar x "$(ls signalrgb_*.deb | head -n1)"
+tar -xf "$(ls data.tar.* | head -n1)"
+
 mkdir -p /app/opt
 cp -a opt/signalrgb /app/opt/
 

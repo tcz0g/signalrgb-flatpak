@@ -14,11 +14,17 @@ Qt6/WebEngine stack inside the payload, so no Qt is needed from the system.
 No root needed:
 
 ```bash
+./update-manifest.sh       # optional: bump pin to upstream latest (rewrites url+sha in manifest)
 flatpak install -y --user flathub org.flatpak.Builder
 flatpak run org.flatpak.Builder --force-clean --sandbox --user \
   --repo=./flatpak/repo ./flatpak/build ./flatpak/dev.tcz0g.SignalRGB.json
 flatpak build-bundle flatpak/repo SignalRGB.flatpak dev.tcz0g.SignalRGB
 ```
+
+Builds are pinned (url + sha256 in the manifest) so they're reproducible and
+a silently-changed upstream can't flow in unnoticed. `./update-manifest.sh`
+bumps the pin against SignalRGB's apt index - review the one-line manifest
+diff before building. The build itself never queries "latest".
 
 ## Install
 
@@ -45,12 +51,13 @@ groups and adds your user.
 
 ## Updating to a new SignalRGB version
 
-1. Get the new `.deb` URL + sha256 from the vendor apt index
-   (`https://pkgs.signalrgb.com/apt/dists/.../Packages`).
-2. Update `version`-pinned filename, URL and `sha256` of the signalrgb source
-   in `flatpak/dev.tcz0g.SignalRGB.json`.
-3. If the payload's `opt/signalrgb/lib` content changed, diff the NEEDED
+1. `./update-manifest.sh` - rewrites the pinned url/sha256/filename in
+   `flatpak/dev.tcz0g.SignalRGB.json` from the vendor apt index.
+2. If the payload's `opt/signalrgb/lib` content changed, diff the NEEDED
    sonames against the runtime and adjust the `ubuntu-deps` module.
+
+The Ubuntu dependency pins in `ubuntu-deps` never change (noble is frozen);
+only the vendor pin moves.
 
 ## ToS note
 
