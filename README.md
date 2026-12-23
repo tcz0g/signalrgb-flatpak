@@ -1,5 +1,7 @@
 # SignalRGB Flatpak
 
+## If you have an Arch- or Debian based Distro, please refer to the official [install](https://signalrgb.com/linux/#installation) guide
+
 Flatpak packaging for [SignalRGB](https://signalrgb.com) Linux (x86_64),
 tested on Bazzite 45 & CachyOS but works on any distro with Flatpak.
 
@@ -39,8 +41,41 @@ itself. `setup-signalrgb.sh` extracts the vendor rule file from the installed
 flatpak, writes it to `/etc/udev/rules.d/`, creates the `plugdev`/`i2c`
 groups and adds your user.
 
+## Uninstall
+
+```bash
+flatpak uninstall dev.tcz0g.SignalRGB
+rm -rf ~/.var/app/dev.tcz0g.SignalRGB          # optional: app data/config
+# optional: the udev rules are a host file, not part of the flatpak:
+# sudo rm /etc/udev/rules.d/72-signalrgb.rules && sudo udevadm control --reload-rules
+```
+
 ## Known limitations
 
+- **Multiple instances:** the sandbox isolates `/tmp` and `/dev/shm`, and
+  SignalRGB's single-instance lock (Qt shared memory "VortxEngine" plus its
+  owner-PID check) cannot survive different PID namespaces. Sharing host
+  `/tmp` was tested: the lock sees foreign PIDs, deems itself stale, and
+  **both** instances crash - do not do it. This is not fixable from
+  packaging; use `launch-signalrgb.sh` in this repo as your launcher (it
+  refuses to start a second copy) or just lean on the tray. Strays:
+  `flatpak ps` / `flatpak kill dev.tcz0g.SignalRGB`.
+- **"Minimize to tray" setting is ignored** - the tray icon is created at
+  startup regardless (visible in the app's own logs). Upstream Linux-beta
+  behavior, not sandbox-related.
+- **Tray requires a StatusNotifier host** (KDE/plasma, waybar, eww, Hyprland
+  shells with a tray like Noctalia). Pure Sway with no tray widget cannot show
+  it either way.
+- **Dashboard yellow icons are expected on Linux** and are *not* sandbox or
+  permission problems:
+  - `Failure to find/grab NvApi ... GPU control disabled` - NVAPI is a
+    Windows API; SignalRGB's Linux GPU-RGB path is incomplete upstream.
+    NVML itself resolves fine inside the sandbox, verified.
+  - `Failure to open SMBUS driver` + yellow `Internals Driver` - SignalRGB
+    needs its own out-of-tree **kernel driver** (dkms) for RAM/MB SMBus
+    control; it is host-side and out of reach for any sandboxed install.
+    USB devices are unaffected.
+  - `Admin Status` yellow - informational (the app is not running as root).
 - **Game/app autodetection does not work** (flatpak masks other processes in
   `/proc`; there is no `--share=pid` escape hatch). Device control, effects,
   profiles all work. For full features on Bazzite (or other Fedora based distros) use a layered RPM install

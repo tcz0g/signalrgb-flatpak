@@ -12,6 +12,8 @@
         "--socket=pulseaudio",
         "--talk-name=org.freedesktop.secrets",
         "--talk-name=org.freedesktop.Notifications",
+        "--talk-name=org.kde.StatusNotifierWatcher",
+        "--system-talk-name=org.freedesktop.login1",
         "--filesystem=host-etc:ro",
         "--allow=devel"
     ],
