@@ -1,0 +1,122 @@
+{
+    "app-id": "dev.tcz0g.SignalRGB",
+    "runtime": "org.freedesktop.Platform",
+    "runtime-version": "26.08",
+    "sdk": "org.freedesktop.Sdk",
+    "command": "signalrgb",
+    "finish-args": [
+        "--device=all",
+        "--share=network",
+        "--socket=wayland",
+        "--socket=x11",
+        "--socket=pulseaudio",
+        "--talk-name=org.freedesktop.secrets",
+        "--talk-name=org.freedesktop.Notifications",
+        "--filesystem=host-etc:ro",
+        "--allow=devel"
+    ],
+    "modules": [
+        {
+            "name": "ubuntu-deps",
+            "buildsystem": "simple",
+            "build-commands": [
+                "bash deps.sh"
+            ],
+            "no-debuginfo": true,
+            "sources": [
+                {
+                    "type": "file",
+                    "path": "deps.sh"
+                },
+                {
+                    "type": "file",
+                    "sha256": "5bb38941ee96cc3436a763375dfe68110fe82e22c7224c90c022a1e91d3bd70b",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.13_amd64.deb",
+                    "filename": "libgssapi-krb5-2_1.20.1-6ubuntu2.13_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "cea3315c6ad2ccc23082884a023cf6163a37ff6181521754238d6af14d18ff38",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.13_amd64.deb",
+                    "filename": "libkrb5-3_1.20.1-6ubuntu2.13_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "2abb8d4aefdb50dae8a0015ee982622e175532ccb02ea25ac8b966b6aadb0f4e",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.13_amd64.deb",
+                    "filename": "libk5crypto3_1.20.1-6ubuntu2.13_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "1e5bf53c5190b1074fe447d8fa2a8f2fffb2e0b625d55faf8ea76e2fa99f005a",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.13_amd64.deb",
+                    "filename": "libkrb5support0_1.20.1-6ubuntu2.13_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "0679f198b0128179e46cdf956fb2022c23c758664c00bc8efa0382d509683a8a",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/libkeyutils1_1.6.3-3build1_amd64.deb",
+                    "filename": "libkeyutils1_1.6.3-3build1_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "7ab24d3057dabf86db8f771ad6e43f073ed86b6b950d6e8ba22cb9fe6707bbc9",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/libcom-err2_1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+                    "filename": "libcom-err2_1.47.0-2.4~exp1ubuntu4.1_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "c2bb81d58f032b09917c0d50994cce905287a1596304a4e99681a03601456ea8",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/l/leptonlib/liblept5_1.82.0-3build4_amd64.deb",
+                    "filename": "liblept5_1.82.0-3build4_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "a38438115dc203b5abc1e6a6b24eb5273ba82161a11faa2f619bf5f7622efb14",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/t/tesseract/libtesseract5_5.3.4-1build5_amd64.deb",
+                    "filename": "libtesseract5_5.3.4-1build5_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "f68b5b23bc8a1688fb787d2aed7e2cdf895a73022f6a5025e183162dac4500b2",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libj/libjpeg-turbo/libjpeg-turbo8_2.1.5-2ubuntu2_amd64.deb",
+                    "filename": "libjpeg-turbo8_2.1.5-2ubuntu2_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "36ee08b00b1ee5018b2fce02881b7d2d73c9b4e32990bde3388400d86c48126a",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64.deb",
+                    "filename": "libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "sha256": "b1996b3113c78663f4dd16cf18aa1f288b07e9624f8d4a0ddbd7d9b52a234ba7",
+                    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/t/tesseract-lang/tesseract-ocr-eng_4.1.0-2_all.deb",
+                    "filename": "tesseract-ocr-eng_4.1.0-2_all.deb"
+                }
+            ]
+        },
+        {
+            "name": "signalrgb",
+            "buildsystem": "simple",
+            "build-commands": [
+                "ar x signalrgb_2.5.86-7617_amd64.deb",
+                "tar -xf data.tar.zst",
+                "bash build.sh"
+            ],
+            "no-debuginfo": true,
+            "sources": [
+                {
+                    "type": "file",
+                    "sha256": "5c8c29d193f75ff1d02874bbd32ca2b130b75a0312bb9d6fafea156b3da2599c",
+                    "url": "https://pkgs.signalrgb.com/apt/pool/stable/main/s/signalrgb/signalrgb_2.5.86-7617_amd64.deb",
+                    "filename": "signalrgb_2.5.86-7617_amd64.deb"
+                },
+                {
+                    "type": "file",
+                    "path": "build.sh"
+                }
+            ]
+        }
+    ]
+}

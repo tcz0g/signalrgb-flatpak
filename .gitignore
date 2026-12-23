@@ -1,0 +1,7 @@
+# Build artifacts & payload binaries - never commit these
+flatpak/*.deb
+flatpak/build/
+flatpak/repo/
+flatpak/.flatpak-builder/
+*.flatpak
+*.flatpakref
