@@ -23,11 +23,16 @@ SHIM
 chmod +x /app/bin/signalrgb
 
 mkdir -p /app/share/applications /app/share/icons
-sed "s/^Exec=.*/Exec=signalrgb/" usr/share/applications/signalrgb.desktop \
-  > /app/share/applications/${APPID}.desktop
+sed -e "s/^Exec=.*/Exec=signalrgb/" -e "s/^Icon=.*/Icon=${APPID}/" \
+  usr/share/applications/signalrgb.desktop > /app/share/applications/${APPID}.desktop
 
 if [ -d usr/share/icons/hicolor ]; then
   cp -a usr/share/icons/hicolor /app/share/icons/
+  for apps in /app/share/icons/hicolor/*/apps; do
+    px=$(basename "$(dirname "$apps")")
+    case "$px" in 1024x1024) continue;; esac
+    if [ -f "$apps/signalrgb.png" ]; then cp "$apps/signalrgb.png" "$apps/${APPID}.png"; fi
+  done
 fi
 
 # ship the vendor udev rules inside the bundle so a setup script can install them on the host
